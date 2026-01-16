@@ -3,8 +3,13 @@
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { Handshake } from "lucide-react"
+import { useLanguage } from "@/contexts/LanguageContext"
+import { useTranslation } from "@/lib/translations"
 
 export function Collaboration() {
+    const { language } = useLanguage()
+    const t = useTranslation(language)
+
     return (
         <section className="py-24 bg-zinc-900 text-zinc-50">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
@@ -17,13 +22,13 @@ export function Collaboration() {
                         <Handshake className="h-8 w-8 text-white" />
                     </div>
                     <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">
-                        企業合作
+                        {t.collaboration.title}
                     </h2>
                     <p className="text-lg text-zinc-400 max-w-2xl mx-auto mb-10">
-                        我們歡迎各界合作夥伴。無論是獸醫診所、寵物保險還是寵物用品品牌，讓我們攜手提升寵物健康福祉。
+                        {t.collaboration.description}
                     </p>
                     <Button size="lg" className="bg-[#FFD13A] text-zinc-900 hover:bg-[#FFD13A]/90 rounded-full h-14 px-8 text-base">
-                        成為合作夥伴
+                        {t.collaboration.button}
                     </Button>
                 </motion.div>
             </div>

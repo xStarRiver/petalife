@@ -9,6 +9,8 @@ import { Marquee } from "@/components/magicui/marquee"
 import { BorderBeam } from "@/components/magicui/border-beam"
 import { useParallax } from "@/hooks/useParallax"
 import { useMediaQuery } from "@/hooks/useMediaQuery"
+import { useLanguage } from "@/contexts/LanguageContext"
+import { useTranslation } from "@/lib/translations"
 
 const partners = [
     { name: "HKSTP", logo: "/assets/HKSTP.png", className: "h-12 w-auto" },
@@ -21,6 +23,8 @@ export function Hero() {
     const { scrollY } = useScroll();
     const { TranslateY } = useParallax(scrollY, -300);
     const isDesktop = useMediaQuery("(min-width: 768px)");
+    const { language } = useLanguage()
+    const t = useTranslation(language)
 
     return (
         <section className="pt-32 pb-6 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto overflow-hidden font-sans">
@@ -31,9 +35,9 @@ export function Hero() {
                     <div className="w-full flex justify-start mb-6">
                         <div className="bg-white/80 backdrop-blur rounded-full pl-1 pr-4 py-1 flex gap-3 items-center shadow-sm border border-white/50 cursor-pointer hover:bg-white transition-colors">
                             <div className="bg-[#FFD13A] rounded-full px-3 py-0.5 text-xs font-bold text-zinc-900">
-                                新功能
+                                {t.hero.newFeature}
                             </div>
-                            <span className="text-sm font-medium text-zinc-700">下載最新應用程式</span>
+                            <span className="text-sm font-medium text-zinc-700">{t.hero.downloadLatestApp}</span>
                             <ArrowRight className="h-4 w-4 text-zinc-500" />
                         </div>
                     </div>
@@ -43,14 +47,14 @@ export function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-3xl sm:text-4xl lg:text-6xl font-bold tracking-tight text-black leading-[1.1] mb-5 "
                     >
-                        Petalife 讓您只需<br />
+                        {t.hero.headline1}<br />
                         <span
                             className="bg-gradient-to-r from-[#FFD13A] via-[#FF9C40] to-[#FFD13A] bg-clip-text text-transparent animate-gradient-text bg-[length:200%_auto]"
                             style={{ "--duration": "3s" } as any}
                         >
-                            使用手機相機
+                            {t.hero.headline2}
                         </span><br />
-                        就能監測健康
+                        {t.hero.headline3}
                     </motion.h1>
 
                     <motion.p
@@ -59,7 +63,7 @@ export function Hero() {
                         transition={{ delay: 0.1 }}
                         className="text-lg text-zinc-600 leading-relaxed mb-6 max-w-md"
                     >
-                        我們擁有專利的人工智慧技術，可分析糞便、尿液和嘔吐物，早期、簡便且無壓力地檢測超過 60 種常見健康風險
+                        {t.hero.description}
                     </motion.p>
 
                     <div className="flex flex-wrap gap-4 mb-8">
@@ -112,38 +116,39 @@ export function Hero() {
 
                             {/* Stool Analysis Popup - Left */}
                             <div className="absolute top-[-1%] left-0 md:left-[5%] z-20 animate-float">
-                                <div className="bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-xl p-4 shadow-2xl flex items-center gap-4 min-w-[180px]">
-                                    <div className="w-10 h-10 rounded-full bg-[#FFD13A]/20 flex items-center justify-center text-xl">
+                                <div className="bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-xl p-4 shadow-2xl flex items-start gap-3 max-w-[220px]">
+                                    <div className="w-10 h-10 rounded-full bg-[#FFD13A]/20 flex items-center justify-center text-xl shrink-0">
                                         💩
                                     </div>
                                     <div>
-                                        <div className="text-xs text-neutral-400">糞便分析</div>
-                                        <div className="text-sm font-bold text-white">健康</div>
+                                        <div className="text-xs font-bold text-[#FFD13A]">{t.hero.stoolAnalysisTitle}</div>
+                                        <div className="text-xs text-neutral-300 leading-relaxed">{t.hero.stoolAnalysisDesc}</div>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Vomit Analysis Popup - Right */}
+                            {/* Gait Analysis Popup - Right (changed from Vomit) */}
                             <div className="absolute top-[15%] right-0 md:-right-[-5%] z-20 animate-float" style={{ animationDelay: "2s" }}>
-                                <div className="bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-xl p-4 shadow-2xl flex items-center gap-4 min-w-[180px]">
-                                    <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-xl">
+                                <div className="bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-xl p-4 shadow-2xl flex items-start gap-3 max-w-[220px]">
+                                    <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-xl shrink-0">
+                                        🐕
+                                    </div>
+                                    <div>
+                                        <div className="text-xs font-bold text-blue-400">{t.hero.gaitAnalysisTitle}</div>
+                                        <div className="text-xs text-neutral-300 leading-relaxed">{t.hero.gaitAnalysisDesc}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Vomit Analysis Popup - Floating/Pop */}
+                            <div className="absolute top-[45%] left-[5%] md:left-[5%] z-20 animate-float" style={{ animationDelay: "4s" }}>
+                                <div className="bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-xl p-4 shadow-2xl flex items-start gap-3 max-w-[200px]">
+                                    <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center text-lg shrink-0">
                                         🤮
                                     </div>
                                     <div>
-                                        <div className="text-xs text-neutral-400">嘔吐物分析</div>
-                                        <div className="text-sm font-bold text-white">健康</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Urine Analysis Popup - Floating/Pop */}
-                            <div className="absolute top-[45%] left-[5%] md:left-[5%] z-20 animate-float" style={{ animationDelay: "4s" }}>
-                                <div className="bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-xl p-4 shadow-2xl flex items-center gap-4 min-w-[180px]">
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-lg">
-                                        💧
-                                    </div>
-                                    <div className="text-xs text-white">
-                                        <span className="font-bold text-blue-400">尿液分析</span> <p className="text-white">已完成 </p>
+                                        <div className="text-xs font-bold text-green-400">{t.hero.vomitAnalysisTitle}</div>
+                                        <div className="text-xs text-neutral-300">{t.hero.vomitAnalysisDesc}</div>
                                     </div>
                                 </div>
                             </div>

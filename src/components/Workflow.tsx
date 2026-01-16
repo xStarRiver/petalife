@@ -2,8 +2,13 @@
 
 import { motion } from "framer-motion"
 import { Database, ShieldCheck, Brain, Globe, Stethoscope, Cpu, Activity, FileSearch, Zap } from "lucide-react"
+import { useLanguage } from "@/contexts/LanguageContext"
+import { useTranslation } from "@/lib/translations"
 
 export function Workflow() {
+    const { language } = useLanguage()
+    const t = useTranslation(language)
+
     return (
         <section id="workflow" className="relative py-24 bg-white overflow-hidden">
 
@@ -15,7 +20,7 @@ export function Workflow() {
                         viewport={{ once: true }}
                         className="inline-block px-4 py-1.5 rounded-full bg-zinc-100 text-sm font-medium text-zinc-600 mb-2"
                     >
-                        技術流程
+                        {t.workflow.badge}
                     </motion.div>
 
                     <motion.h2
@@ -25,7 +30,7 @@ export function Workflow() {
                         transition={{ delay: 0.1 }}
                         className="sm:text-5xl md:text-6xl text-4xl font-bold text-zinc-900 tracking-tighter"
                     >
-                        以研究與真實洞察為動力
+                        {t.workflow.title}
                     </motion.h2>
 
                     <motion.div
@@ -36,10 +41,10 @@ export function Workflow() {
                         className="sm:text-lg max-w-[60ch] text-base text-zinc-500 mt-4 mx-auto space-y-4"
                     >
                         <p>
-                            在Petalife，科學誠信是我們一切工作的核心。 我們致力於提供僅 <strong className="text-zinc-900 font-semibold">基於證據</strong>、<strong className="text-zinc-900 font-semibold">可靠</strong> 且 <strong className="text-zinc-900 font-semibold">實用</strong> 的解決方案，以提升全球寵物獸醫護理的標準。
+                            {t.workflow.description1} <strong className="text-zinc-900 font-semibold">{t.workflow.evidenceBased}</strong>、<strong className="text-zinc-900 font-semibold">{t.workflow.reliable}</strong> {language === 'en' ? 'and' : '且'} <strong className="text-zinc-900 font-semibold">{t.workflow.practical}</strong> {t.workflow.description1End}
                         </p>
                         <p>
-                            Petalife的人工智慧技術得益於與獸醫團體、學術機構和現實寵物護理提供者的廣泛合作，並以 <strong className="text-zinc-900 font-semibold">超過10,000個標記的健康數據點</strong>（涵蓋糞便、尿液、嘔吐物和運動模式）為支持。 這確保了我們提供的每一項健康洞察都基於真實的臨床理解和實際的現場驗證。
+                            {t.workflow.description2Start} <strong className="text-zinc-900 font-semibold">{t.workflow.dataPoints}</strong>{t.workflow.description2End}
                         </p>
                     </motion.div>
                 </div>
@@ -163,9 +168,9 @@ export function Workflow() {
                                     <Globe className="h-6 w-6" />
                                 </div>
                             </div>
-                            <h3 className="text-lg font-bold text-zinc-900">Step 1: 數據收集</h3>
+                            <h3 className="text-lg font-bold text-zinc-900">{t.workflow.step1Title}</h3>
                             <p className="text-sm text-zinc-500 leading-relaxed max-w-xs">
-                                我們與香港、澳洲和大灣區的獸醫及試點機構合作，收集多樣化的健康數據和真實臨床案例。
+                                {t.workflow.step1Description}
                             </p>
                         </div>
 
@@ -176,9 +181,9 @@ export function Workflow() {
                                     <ShieldCheck className="h-6 w-6" />
                                 </div>
                             </div>
-                            <h3 className="text-lg font-bold text-zinc-900">Step 2: 醫療驗證</h3>
+                            <h3 className="text-lg font-bold text-zinc-900">{t.workflow.step2Title}</h3>
                             <p className="text-sm text-zinc-500 leading-relaxed max-w-xs">
-                                所有記錄均由持牌獸醫標註和驗證，以確保醫療準確性。
+                                {t.workflow.step2Description}
                             </p>
                         </div>
 
@@ -189,9 +194,9 @@ export function Workflow() {
                                     <Cpu className="h-6 w-6" />
                                 </div>
                             </div>
-                            <h3 className="text-lg font-bold text-zinc-900">Step 3: AI 訓練</h3>
+                            <h3 className="text-lg font-bold text-zinc-900">{t.workflow.step3Title}</h3>
                             <p className="text-sm text-zinc-500 leading-relaxed max-w-xs">
-                                每一張新圖片都會進一步訓練我們的人工智慧——讓Petalife變得更加聰明和可靠。
+                                {t.workflow.step3Description}
                             </p>
                         </div>
                     </motion.div>

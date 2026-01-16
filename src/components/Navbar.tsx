@@ -5,12 +5,18 @@ import { Link, Button } from "@heroui/react"
 import { Download, Menu } from "lucide-react"
 import { AnimatedButton } from "@/components/ui/animated-button"
 import Image from "next/image"
+import { LanguageSelector } from "@/components/LanguageSelector"
+import { useLanguage } from "@/contexts/LanguageContext"
+import { useTranslation } from "@/lib/translations"
 
 export function Navbar() {
+    const { language } = useLanguage()
+    const t = useTranslation(language)
+
     const navItems = [
-        { name: "主要功能", href: "#features" },
-        { name: "關於我們", href: "#about" },
-        { name: "媒體報導", href: "#media" },
+        { name: t.navbar.features, href: "/#features" },
+        { name: t.navbar.about, href: "/about" },
+        { name: t.navbar.media, href: "/media" },
     ]
 
     return (
@@ -42,11 +48,11 @@ export function Navbar() {
                 </div>
 
                 {/* Right: Buttons */}
-                <div className="flex items-center gap">
+                <div className="flex items-center gap-2">
                     <motion.div whileHover={{ y: -2 }}>
                         <Link href="#">
                             <AnimatedButton className="font-medium text-sm">
-                                下載應用程式
+                                {t.navbar.downloadApp}
                             </AnimatedButton>
                         </Link>
                     </motion.div>
