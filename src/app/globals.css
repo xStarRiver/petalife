@@ -5,6 +5,8 @@
 :root {
   --background: 255 255 255;
   --foreground: 23 23 23;
+  /* Height of the fixed crowdfunding announcement bar (see AnnouncementBar.tsx) */
+  --announcement-bar-h: 3rem;
 }
 
 @media (prefers-color-scheme: dark) {

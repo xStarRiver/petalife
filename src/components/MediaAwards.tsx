@@ -3,6 +3,7 @@
 import { Quote, CheckCircle2, Trophy } from "lucide-react"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { useTranslation } from "@/lib/translations"
+import Image from "next/image"
 
 export function MediaAwards() {
     const { language } = useLanguage()
@@ -16,17 +17,23 @@ export function MediaAwards() {
         { name: t.mediaAwards.awards.editorsChoice, org: "App Store", type: "Choice", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&h=120&fit=crop" },
     ]
 
-    const media = [
-        { title: t.mediaAwards.media.revolutionaryPetCare, outlet: "Forbes", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=120&h=120&fit=crop" },
-        { title: t.mediaAwards.media.futureVetTech, outlet: "Wired", img: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=120&h=120&fit=crop" },
-        { title: t.mediaAwards.media.aiInPocket, outlet: "TechRadar", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=120&h=120&fit=crop" },
-        { title: t.mediaAwards.media.mustHaveApp, outlet: "BuzzFeed", img: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=120&h=120&fit=crop" },
-        { title: "Best AI Application 2025", outlet: "Yahoo Finance", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=120&h=120&fit=crop" },
+    // Company logos for the bottom row
+    const companyLogos = [
+        { name: "Microsoft", src: "/Microsoft_logo_(2012).svg.png", height: 32 },
+        { name: "Standard Chartered", src: "/Standard_Chartered_(2021).svg.png", height: 36 },
+        { name: "HKTDC", src: "/hktdc.png", height: 32 },
+        { name: "RTHK", src: "/rthk.svg", height: 36 },
+        { name: "ViuTV", src: "/ViuTV_logo.svg.png", height: 32 },
+        { name: "HKET", src: "/hket-logo.webp", height: 36 },
+        { name: "Sing Tao Daily", src: "/Sing_Tao_Daily_logo.svg.png", height: 32 },
+        { name: "Unwire", src: "/unwire_logo.png", height: 28 },
+        { name: "HKSTP", src: "/assets/HKSTP.png", height: 40 },
+        { name: "Airwallex", src: "/assets/Airwallex.png", height: 32 },
     ]
 
     // Duplicate arrays for seamless infinity scroll
     const topRow = [...awards, ...awards]
-    const bottomRow = [...media, ...media]
+    const logoRow = [...companyLogos, ...companyLogos]
 
     return (
         <section id="media" className="max-w-7xl sm:px-6 lg:px-8 sm:py-10 md:py-12 mr-auto ml-auto pt-8 pr-4 pb-8 pl-4 bg-white">
@@ -70,27 +77,23 @@ export function MediaAwards() {
 
                 <div className="border-t border-zinc-100 mx-8"></div>
 
-                {/* Bottom Row - Media */}
+                {/* Bottom Row - Company Logos */}
                 <div className="relative py-6 sm:py-8">
-                    <div className="flex gap-4 sm:gap-5 will-change-transform animate-[marquee-rtl_45s_linear_infinite]">
-                        {bottomRow.map((item, i) => (
-                            <article key={i} className="shrink-0 w-[280px] sm:w-[360px] md:w-[420px] rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-                                <div className="flex items-center gap-3">
-                                    <div className="size-9 rounded-full bg-[#FEAD18]/10 flex items-center justify-center text-[#FEAD18]">
-                                        <Quote className="w-4 h-4 fill-current" />
-                                    </div>
-                                    <div>
-                                        <div className="flex items-center gap-1">
-                                            <span className="text-sm font-bold text-zinc-900">{item.outlet}</span>
-                                            <CheckCircle2 className="w-3.5 h-3.5 text-blue-500" />
-                                        </div>
-                                        <p className="text-xs text-zinc-400">Media Coverage</p>
-                                    </div>
-                                </div>
-                                <p className="mt-4 text-sm sm:text-base text-zinc-600 italic">
-                                    "{item.title}"
-                                </p>
-                            </article>
+                    <div className="flex gap-12 sm:gap-16 items-center will-change-transform animate-[marquee-rtl_40s_linear_infinite]">
+                        {logoRow.map((logo, i) => (
+                            <div
+                                key={i}
+                                className="shrink-0 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300 flex items-center justify-center px-4"
+                            >
+                                <Image
+                                    src={logo.src}
+                                    alt={logo.name}
+                                    width={120}
+                                    height={logo.height}
+                                    className="h-auto object-contain"
+                                    style={{ height: logo.height, width: 'auto' }}
+                                />
+                            </div>
                         ))}
                     </div>
                 </div>

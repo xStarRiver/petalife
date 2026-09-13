@@ -2,6 +2,13 @@ import { Language } from '@/contexts/LanguageContext'
 
 export const translations = {
     en: {
+        // Top crowdfunding announcement bar
+        announcementBar: {
+            ariaLabel: "Crowdfunding announcement",
+            message: "Petalife is launching on Lift Women — Sep 10–Oct 31, 2026. Support our crowdfunding",
+            messageMobile: "Support our crowdfunding on Lift Women",
+        },
+
         // Navbar
         navbar: {
             features: "Features",
@@ -100,6 +107,7 @@ export const translations = {
             contact: "Contact",
             privacyPolicy: "Privacy Policy",
             termsOfService: "Terms of Service",
+            accountDeletion: "Account Deletion",
         },
 
         // Media & Awards
@@ -198,9 +206,24 @@ export const translations = {
                 }
             ]
         },
+
+        // CTA
+        cta: {
+            title: "Start Your Pet's Health Journey Today",
+            description: "Join thousands of pet owners who are already monitoring their pets' health with Petalife. Early detection means better care.",
+            downloadAppStore: "App Store",
+            downloadGooglePlay: "Google Play"
+        },
     },
 
     'zh-TW': {
+        // Top crowdfunding announcement bar
+        announcementBar: {
+            ariaLabel: "眾籌公告",
+            message: "Petalife 登陸 Lift Women 眾籌平台 — 2026 年 9 月 10 日至 10 月 31 日，支持我們的眾籌計劃",
+            messageMobile: "支持 Petalife 的 Lift Women 眾籌計劃",
+        },
+
         // Navbar
         navbar: {
             features: "主要功能",
@@ -299,6 +322,7 @@ export const translations = {
             contact: "聯絡方式",
             privacyPolicy: "隱私權政策",
             termsOfService: "服務條款",
+            accountDeletion: "刪除帳戶",
         },
 
         // Media & Awards
@@ -329,7 +353,7 @@ export const translations = {
 
         // Ratings
         ratings: {
-            trustedBy: "Trusted by 10,000+ pet owners",
+            trustedBy: "獲得 10,000+ 位飼主信賴",
         },
 
         // FAQ
@@ -396,6 +420,14 @@ export const translations = {
                     description: "Petalife 幫助您追蹤隨時間變化的情況，遵循護理建議，並與您的獸醫分享結構化報告——讓決策基於數據模式，而非猜測。"
                 }
             ]
+        },
+
+        // CTA
+        cta: {
+            title: "立即開始您的寵物健康之旅",
+            description: "加入數千位已經在使用 Petalife 監測寵物健康的飼主行列。早期發現，意味著更好的護理。",
+            downloadAppStore: "App Store",
+            downloadGooglePlay: "Google Play"
         },
     },
 

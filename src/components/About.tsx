@@ -58,11 +58,11 @@ export function About() {
                             transition={{ duration: 0.6, delay: 0.2 }}
                             className="relative"
                         >
-                            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-zinc-900/10 transform rotate-2 hover:rotate-0 transition-transform duration-500 ease-out">
+                            <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl ring-1 ring-zinc-900/10 transform rotate-2 hover:rotate-0 transition-transform duration-500 ease-out bg-zinc-100">
                                 <img
-                                    src="/assets/founder_story.png"
-                                    alt="Founder's Story - Petalife"
-                                    className="w-full h-full object-cover"
+                                    src="/assets/aboutus.png"
+                                    alt="About Us - Petalife"
+                                    className="w-full h-full object-contain"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                             </div>

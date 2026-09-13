@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { useTranslation } from "@/lib/translations"
 import { Camera, Sparkles, Share2 } from "lucide-react"
+import Image from "next/image"
 
 export function HowItWorks() {
     const { language } = useLanguage()
@@ -14,11 +15,20 @@ export function HowItWorks() {
     const steps = t.howItWorks.steps
     const stepIcons = [Camera, Sparkles, Share2]
 
-    // Placeholder images - replace with actual screenshots
+    // App screenshots shown inside the phone mockup, one per step
     const stepImages = [
-        "/assets/step1.png",
-        "/assets/step2.png",
-        "/assets/step3.png"
+        {
+            src: "/assets/step1-health-signals.jpg",
+            alt: "Petalife app home screen with Stool, Urine, Vomit Analysis and AI Assistant shortcuts plus today's health overview",
+        },
+        {
+            src: "/assets/step2-ai-guidance.jpg",
+            alt: "Petalife AI health assistant summarising bean's latest weight, stool and vomit checks with suggested questions",
+        },
+        {
+            src: "/assets/step3-health-dashboard.jpg",
+            alt: "Petalife health dashboard showing a weekly timeline of weight, vomit and stool records with a daily summary",
+        },
     ]
 
     const handleStepClick = (index: number) => {
@@ -48,11 +58,11 @@ export function HowItWorks() {
                 </p>
             </motion.div>
 
-            {/* Content Grid - Adjusted proportions: 5/12 left, 7/12 right */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center relative z-10">
+            {/* Content Grid - Adjusted proportions: 6/12 left, 6/12 right to bring phone closer */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center relative z-10 max-w-6xl mx-auto">
 
-                {/* Left: Timeline Steps (5/12) */}
-                <div className="lg:col-span-5">
+                {/* Left: Timeline Steps (6/12) */}
+                <div className="lg:col-span-6">
                     <div className="relative py-4">
                         {/* Step Cards with integrated timeline */}
                         {steps.map((step, index) => {
@@ -206,13 +216,13 @@ export function HowItWorks() {
                     </div>
                 </div>
 
-                {/* Right: Phone Mockup (7/12) */}
+                {/* Right: Phone Mockup (6/12) */}
                 <motion.div
                     initial={{ opacity: 0, x: 50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.2 }}
-                    className="lg:col-span-7 relative flex items-center justify-center"
+                    className="lg:col-span-6 relative flex items-center justify-center lg:justify-center"
                 >
                     {/* Phone Mockup - no outer background */}
                     <div className="relative">
@@ -227,16 +237,12 @@ export function HowItWorks() {
                             className="relative"
                             style={{ perspective: "1000px" }}
                         >
-                            <div className="relative w-[280px] sm:w-[300px] h-[560px] sm:h-[600px] bg-gradient-to-b from-zinc-800 to-zinc-900 rounded-[2.5rem] p-2 shadow-2xl">
+                            <div className="relative w-[220px] sm:w-[280px] md:w-[300px] h-[440px] sm:h-[560px] md:h-[600px] bg-gradient-to-b from-zinc-800 to-zinc-900 rounded-[2.5rem] p-2 shadow-2xl">
                                 {/* Phone frame notch */}
                                 <div className="absolute left-1/2 -translate-x-1/2 top-0 w-20 h-1 bg-zinc-700 rounded-b-lg" />
 
                                 {/* Screen */}
                                 <div className="w-full h-full bg-black rounded-[2rem] overflow-hidden relative">
-                                    {/* Dynamic Island */}
-                                    <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-7 bg-black rounded-full z-20">
-                                        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-zinc-800" />
-                                    </div>
 
                                     {/* Screen Content - Grey background for image placeholder */}
                                     <div className="w-full h-full bg-zinc-100 overflow-hidden">
@@ -249,37 +255,15 @@ export function HowItWorks() {
                                                 transition={{ duration: 0.3, ease: "easeOut" }}
                                                 className="w-full h-full relative"
                                             >
-                                                {/* Image - will cover the grey background when uploaded */}
-                                                <img
-                                                    src={stepImages[activeStep]}
-                                                    alt={`Step ${activeStep + 1}`}
-                                                    className="w-full h-full object-cover"
-                                                    onError={(e) => {
-                                                        (e.target as HTMLImageElement).style.display = 'none'
-                                                    }}
+                                                {/* Image */}
+                                                <Image
+                                                    src={stepImages[activeStep].src}
+                                                    alt={stepImages[activeStep].alt}
+                                                    fill
+                                                    sizes="(max-width: 640px) 204px, (max-width: 768px) 264px, 284px"
+                                                    className="object-cover"
+                                                    priority
                                                 />
-
-                                                {/* Fallback - shows when no image */}
-                                                <div className="absolute inset-0 flex flex-col items-center justify-center p-8">
-                                                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 ${activeStep === 0 ? "bg-blue-100 text-blue-500" :
-                                                        activeStep === 1 ? "bg-[#FEAD18]/10 text-[#FEAD18]" :
-                                                            "bg-green-100 text-green-500"
-                                                        }`}>
-                                                        {(() => {
-                                                            const Icon = stepIcons[activeStep]
-                                                            return <Icon className="w-8 h-8" />
-                                                        })()}
-                                                    </div>
-                                                    <p className="text-zinc-600 font-semibold text-center text-sm mb-1">
-                                                        {steps[activeStep].title}
-                                                    </p>
-                                                    <p className="text-zinc-400 text-xs text-center">
-                                                        {language === 'en' ? 'Upload image:' : '上傳圖片：'}
-                                                    </p>
-                                                    <code className="text-zinc-400 text-[10px] mt-2 bg-white/80 px-3 py-1 rounded-lg font-mono">
-                                                        /assets/step{activeStep + 1}.png
-                                                    </code>
-                                                </div>
                                             </motion.div>
                                         </AnimatePresence>
                                     </div>
