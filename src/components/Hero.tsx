@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { Ratings } from "@/components/Ratings"
+import { HeroSignalCard } from "@/components/HeroSignalCard"
 import { Marquee } from "@/components/magicui/marquee"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { useTranslation } from "@/lib/translations"
@@ -106,14 +107,43 @@ export function Hero() {
                 </div>
 
                 {/* Right Column - Pixel Lens + Petalife app mockup */}
-                <div className="lg:col-span-5 relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+                <div className="lg:col-span-5 relative w-full aspect-[1830/2290] rounded-[2.5rem] overflow-hidden">
                     <Image
-                        src="/assets/hero-pixel-lens.webp"
+                        src="/assets/hero-pixel-lens-v2.webp"
                         alt="Petalife Pixel Lens device beside the Petalife app, showing a stool analysis event with key moments and an AI health report"
                         fill
                         priority
                         sizes="(max-width: 1024px) 100vw, 40vw"
                         className="object-cover"
+                    />
+
+                    {/* Live cards floated over the artwork. Coordinates are pixels of the
+                        1830x2290 artwork, so they stay aligned with it at every size. */}
+                    <HeroSignalCard
+                        tone="amber"
+                        title={t.hero.stoolAnalysisTitle}
+                        description={t.hero.stoolAnalysisDesc}
+                        x={79.7}
+                        y={273}
+                        width={630.7}
+                        height={280.6}
+                        duration={7.5}
+                        delay={0}
+                        amplitude={12}
+                        tilt={0.45}
+                    />
+                    <HeroSignalCard
+                        tone="violet"
+                        title={t.hero.vomitAnalysisTitle}
+                        description={t.hero.vomitAnalysisDesc}
+                        x={1274.6}
+                        y={856}
+                        width={527.5}
+                        height={238.3}
+                        duration={6.2}
+                        delay={-2.6}
+                        amplitude={12}
+                        tilt={-0.5}
                     />
                 </div>
             </div>

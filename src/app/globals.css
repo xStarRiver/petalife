@@ -24,3 +24,33 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* ---------------------------------------------------------------------------
+   Hero signal cards — a slow drift, deliberately out of phase between the two
+   cards so they never bob in sync. Amplitude / timing ride in on custom
+   properties so each card can be tuned on its own (see HeroSignalCard.tsx).
+--------------------------------------------------------------------------- */
+@keyframes hero-float {
+  0% {
+    transform: translate3d(0, calc(-1 * var(--float-amp, 5%)), 0)
+      rotate(calc(-1 * var(--float-tilt, 0.4deg)));
+  }
+  50% {
+    transform: translate3d(0, var(--float-amp, 5%), 0) rotate(var(--float-tilt, 0.4deg));
+  }
+  100% {
+    transform: translate3d(0, calc(-1 * var(--float-amp, 5%)), 0)
+      rotate(calc(-1 * var(--float-tilt, 0.4deg)));
+  }
+}
+
+.hero-float {
+  animation: hero-float var(--float-duration, 7s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
+}
